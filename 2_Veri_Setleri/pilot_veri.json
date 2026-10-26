@@ -1,0 +1,36 @@
+[
+  {
+    "id": "SH-001",
+    "isim": "Sakarya Şehitliği (Serdivan)",
+    "koordinat": {
+      "latitude": 40.757022,
+      "longitude": 30.378051
+    },
+    "kisa_bilgi": "Sakarya ili sınırları içerisinde vatan savunmasında şehit düşen kahramanlarımızın anısına oluşturulmuştur.",
+    "yardim_kuruluslari": [
+      {
+        "kurum_adi": "TSK Mehmetçik Vakfı",
+        "bagis_linki": "https://www.mehmetcik.org.tr/bagis"
+      }
+    ],
+    "onayli_fotograflar": [
+      "https://ornek.com/gorseller/sakarya_sehitlik.jpg"
+    ]
+  },
+  {
+    "id": "SH-002",
+    "isim": "Erenler Şehitliği",
+    "koordinat": {
+      "latitude": 40.760111,
+      "longitude": 30.412333
+    },
+    "kisa_bilgi": "Erenler ilçesindeki kahraman şehitlerimiz için ayrılmış vatan toprağı.",
+    "yardim_kuruluslari": [
+      {
+        "kurum_adi": "Türkiye Gaziler ve Şehit Aileleri Vakfı",
+        "bagis_linki": "https://www.tgsav.org.tr/bagis"
+      }
+    ],
+    "onayli_fotograflar": []
+  }
+]

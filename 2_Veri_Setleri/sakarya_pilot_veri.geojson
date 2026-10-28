@@ -1,0 +1,10 @@
+{
+"type": "FeatureCollection",
+"name": "sakarya_pilot_veri",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{"type":"Feature","properties":{"id":1,"isim":"Yorgalar Şehitliği","kısa_bilgi":"Adapazarı Yorgalar Mezarlığı içerisinde yer alan ana şehitlik alanıdır.","ilce":"Adapazarı","bagis":"TSK Mehmetçik Vakfı (Link: mehmetcik.org.tr/bagis)","kapak_foto":"NULLyorgalar_kapak.jpg","yarıcap":500},"geometry":{"type":"Point","coordinates":[30.414592237128105,40.777831225122057]}},
+{"type":"Feature","properties":{"id":2,"isim":"Serdivan Şehitliği","kısa_bilgi":"Serdivan ilçesinde yer alan resmi kabristan alanıdır.","ilce":"Serdivan","bagis":"TSK Mehmetçik Vakfı (Link: mehmetcik.org.tr/bagis)","kapak_foto":"serdivan_kapak.jpg","yarıcap":500},"geometry":{"type":"Point","coordinates":[30.35719137051041,40.754343554402112]}},
+{"type":"Feature","properties":{"id":3,"isim":"Emirdağ","kısa_bilgi":"Emirdağ Mezarlığı kompleksinde yer alan şehitlik alanıdır.","ilce":"Adapazarı","bagis":"TSK Mehmetçik Vakfı (Link: mehmetcik.org.tr/bagis)","kapak_foto":"emirdag_kapak.jpg","yarıcap":800},"geometry":{"type":"Point","coordinates":[30.386910472898389,40.825532279686833]}}
+]
+}

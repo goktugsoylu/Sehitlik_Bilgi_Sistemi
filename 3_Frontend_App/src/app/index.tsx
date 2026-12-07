@@ -1,98 +1,160 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import React, { useEffect, useState } from 'react';
+import {
+  StyleSheet,
+  View,
+  Text,
+  Modal,
+  TouchableOpacity,
+  Linking,
+  ActivityIndicator,
+} from 'react-native';
+import MapView, { Marker, Circle } from 'react-native-maps';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+// KENDİ BİLGİSAYARININ IPv4 ADRESİNİ BURAYA YAZ
+const API_URL = 'http://192.168.1.149:8000/sehitlikler';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
+interface Sehitlik {
+  id: number;
+  isim: string;
+  ilce: string;
+  kisa_bilgi: string;
+  bagis: string;
+  kapak_foto: string;
+  yaricap: number;
+  enlem: number;
+  boylam: number;
 }
 
-export default function HomeScreen() {
+export default function App() {
+  const [sehitlikler, setSehitlikler] = useState<Sehitlik[]>([]);
+  const [seciliSehitlik, setSeciliSehitlik] = useState<Sehitlik | null>(null);
+  const [yukleniyor, setYukleniyor] = useState(true);
+
+  useEffect(() => {
+    fetch(API_URL)
+      .then((res) => res.json())
+      .then((data) => {
+        setSehitlikler(data);
+        setYukleniyor(false);
+      })
+      .catch((err) => {
+        console.error('API bağlantı hatası:', err);
+        setYukleniyor(false);
+      });
+  }, []);
+
+  if (yukleniyor) {
+    return (
+      <View style={styles.merkez}>
+        <ActivityIndicator size="large" color="#c0392b" />
+        <Text style={{ marginTop: 10 }}>Şehitlik verileri yükleniyor...</Text>
+      </View>
+    );
+  }
+
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <View style={styles.container}>
+      <MapView
+        style={styles.map}
+        initialRegion={{
+          latitude: 40.7778,
+          longitude: 30.3869,
+          latitudeDelta: 0.12,
+          longitudeDelta: 0.12,
+        }}
+      >
+        {sehitlikler.map((item) => (
+          <React.Fragment key={item.id}>
+            <Marker
+              coordinate={{
+                latitude: item.enlem,
+                longitude: item.boylam,
+              }}
+              title={item.isim}
+              description={item.ilce}
+              pinColor="#c0392b"
+              onPress={() => setSeciliSehitlik(item)}
+            />
+            <Circle
+              center={{
+                latitude: item.enlem,
+                longitude: item.boylam,
+              }}
+              radius={item.yaricap}
+              fillColor="rgba(192, 57, 43, 0.15)"
+              strokeColor="rgba(192, 57, 43, 0.6)"
+            />
+          </React.Fragment>
+        ))}
+      </MapView>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+      {/* Detay Kartı (Modal) */}
+      <Modal
+        visible={seciliSehitlik !== null}
+        transparent={true}
+        animationType="slide"
+        onRequestClose={() => setSeciliSehitlik(null)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalCard}>
+            {seciliSehitlik && (
+              <>
+                <Text style={styles.baslik}>{seciliSehitlik.isim}</Text>
+                <Text style={styles.ilce}>📍 {seciliSehitlik.ilce} / Sakarya</Text>
+                <Text style={styles.bilgi}>{seciliSehitlik.kisa_bilgi}</Text>
+                <Text style={styles.yaricap}>
+                  Bildirim Yarıçapı (Geofence): {seciliSehitlik.yaricap} metre
+                </Text>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+                <TouchableOpacity
+                  style={styles.bagisButon}
+                  onPress={() => Linking.openURL('https://www.mehmetcik.org.tr/bagis')}
+                >
+                  <Text style={styles.butonText}>TSK Mehmetçik Vakfı Bağış</Text>
+                </TouchableOpacity>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+                <TouchableOpacity
+                  style={styles.kapatButon}
+                  onPress={() => setSeciliSehitlik(null)}
+                >
+                  <Text style={styles.kapatText}>Kapat</Text>
+                </TouchableOpacity>
+              </>
+            )}
+          </View>
+        </View>
+      </Modal>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  container: { flex: 1 },
+  map: { width: '100%', height: '100%' },
+  merkez: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  modalOverlay: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0,0,0,0.4)',
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
+  modalCard: {
+    backgroundColor: '#fff',
+    padding: 20,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+  },
+  baslik: { fontSize: 20, fontWeight: 'bold', color: '#2c3e50' },
+  ilce: { fontSize: 14, color: '#7f8c8d', marginTop: 4, marginBottom: 12 },
+  bilgi: { fontSize: 15, color: '#34495e', lineHeight: 22, marginBottom: 12 },
+  yaricap: { fontSize: 13, color: '#c0392b', fontWeight: '600', marginBottom: 16 },
+  bagisButon: {
+    backgroundColor: '#c0392b',
+    padding: 14,
+    borderRadius: 10,
     alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    marginBottom: 10,
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
+  butonText: { color: '#fff', fontWeight: 'bold', fontSize: 15 },
+  kapatButon: { padding: 10, alignItems: 'center' },
+  kapatText: { color: '#7f8c8d', fontSize: 15 },
 });

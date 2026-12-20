@@ -54,5 +54,50 @@
         "coordinates": [30.386910472898389, 40.825532279686833]
       }
     }
+    {
+      "type": "Feature",
+      "properties": {
+        "isim": "Serdivan Şehitliği",
+        "ilce": "Serdivan",
+        "kisa_bilgi": "Sakarya'nın Serdivan ilçesi Kemalpaşa Mahallesi'nde yer alan, 18 Mart ve resmi anma törenlerinin düzenlendiği ana şehitlik alanıdır.",
+        "bagis": "https://www.mehmetcik.org.tr/bagis",
+        "kapak_foto": "",
+        "yaricap": 500
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [30.357512, 40.753484]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "isim": "Kocaali Merkez Şehitlik Mezarlığı",
+        "ilce": "Kocaali",
+        "kisa_bilgi": "Sakarya'nın Kocaali ilçe merkezinde bulunan şehitlik alanıdır.",
+        "bagis": "https://www.mehmetcik.org.tr/bagis",
+        "kapak_foto": "",
+        "yaricap": 400
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [30.850994, 41.052931]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "isim": "Bosna Şehitliği",
+        "ilce": "Adapazarı",
+        "kisa_bilgi": "Adapazarı Papuççular Mahallesi'nde yer alan şehitlik alanıdır.",
+        "bagis": "https://www.mehmetcik.org.tr/bagis",
+        "kapak_foto": "",
+        "yaricap": 400
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [30.39594027791167, 40.769447693163]
+      }
+    }
   ]
 }
